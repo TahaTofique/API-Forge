@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>APIForge — API workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div id="toast"></div>
+<div class="app-shell">
+  <header class="topbar">
+    <a class="brand" href="#"><i>✦</i> API<span>Forge</span></a>
+    <button id="workspace" class="workspace-btn">Personal workspace <span>⌄</span></button>
+    <div class="top-actions"><button class="icon-btn" id="command-btn" title="Command palette (Ctrl K)">⌘</button><button class="avatar">SA</button></div>
+  </header>
+  <aside class="sidebar">
+    <button class="new-btn" id="new-request"><span>＋</span> New request <kbd>⌘ N</kbd></button>
+    <div class="sidebar-search"><span>⌕</span><input id="collection-search" placeholder="Search workspace" /></div>
+    <nav class="nav-list">
+      <button class="nav-item active" data-view="collections"><span>◫</span> Collections <b>4</b></button>
+      <button class="nav-item" data-view="history"><span>◷</span> History</button>
+      <button class="nav-item" data-view="environments"><span>⌘</span> Environments</button>
+      <button class="nav-item" data-view="favorites"><span>☆</span> Favorites</button>
+    </nav>
+    <div class="section-title">COLLECTIONS <button id="add-collection">＋</button></div>
+    <div class="collection-tree" id="collections">
+      <div class="tree-row open"><button class="chevron">⌄</button><span class="folder">▰</span><span>JSONPlaceholder</span><button class="more">•••</button></div>
+      <button class="request saved-request" data-url="https://jsonplaceholder.typicode.com/users" data-method="GET"><i class="get">GET</i><span>Get users</span></button>
+      <button class="request saved-request" data-url="https://jsonplaceholder.typicode.com/posts" data-method="GET"><i class="get">GET</i><span>List posts</span></button>
+      <div class="tree-row"><button class="chevron">›</button><span class="folder">▰</span><span>DummyJSON</span><button class="more">•••</button></div>
+      <div class="tree-row"><button class="chevron">›</button><span class="folder">▰</span><span>Reqres examples</span><button class="more">•••</button></div>
+    </div>
+    <div class="sidebar-bottom"><button class="nav-item"><span>⚙</span> Settings</button><button class="upgrade"><span>✦</span> Upgrade workspace</button></div>
+  </aside>
+  <main class="main">
+    <div class="tabbar"><div class="request-tab active"><span class="method-pill get">GET</span><span id="tab-name">Get users</span><button id="close-tab">×</button></div><button class="add-tab" id="new-tab">＋</button></div>
+    <section class="builder">
+      <div class="request-line"><select id="method" aria-label="HTTP method"><option>GET</option><option>POST</option><option>PUT</option><option>PATCH</option><option>DELETE</option><option>OPTIONS</option><option>HEAD</option></select><input id="url" value="https://jsonplaceholder.typicode.com/users" spellcheck="false"/><button class="send-btn" id="send">Send <span>⌘↵</span></button><button class="ellipsis" id="request-menu">•••</button></div>
+      <div class="request-tools"><div class="tabs" id="request-tabs"><button class="active" data-pane="params">Params</button><button data-pane="headers">Headers <em>1</em></button><button data-pane="auth">Authorization</button><button data-pane="body">Body</button><button data-pane="script">Pre-request Script</button><button data-pane="tests">Tests</button></div><div class="tool-actions"><button id="import-curl">Import cURL</button><button id="save">Save</button></div></div>
+      <div class="editor-pane" id="request-pane">
+        <div class="keyvalue-head"><span>Query parameters</span><button id="add-param">＋ Add parameter</button></div>
+        <div class="kv-grid"><input type="checkbox" checked><input placeholder="Key" value="_limit"><input placeholder="Value" value="10"><button>×</button></div>
+        <div class="hint">Parameters added here are automatically appended to the request URL.</div>
+      </div>
+    </section>
+    <section class="response">
+      <div class="response-title"><div><strong>Response</strong><span class="status neutral" id="status">Ready</span><span id="response-time">—</span><span id="response-size">—</span></div><div class="response-actions"><button id="copy-response">⧉ Copy</button><button id="download-response">⇩ Download</button><button class="icon-btn">⌄</button></div></div>
+      <div class="response-tabs"><div class="tabs" id="response-tabs"><button class="active">Pretty</button><button>Raw</button><button>Preview</button><button>Headers <em id="header-count">—</em></button><button>Cookies</button></div><div class="json-controls"><button id="collapse-json">⊟</button><span>⌕</span><input id="json-search" placeholder="Search response"/></div></div>
+      <div class="code-wrap"><div class="line-numbers" id="numbers">1</div><pre id="response-content"><code><span class="comment">// Send a request to see the response here.</span>
+
+<span class="hint-code">// Tip: press Ctrl + Enter from anywhere in this workspace.</span></code></pre></div>
+    </section>
+  </main>
+</div>
+<div class="modal-backdrop" id="command-modal" hidden><div class="command-modal"><div class="command-input">⌕ <input id="command-input" placeholder="Type a command or search…" autofocus><kbd>ESC</kbd></div><div class="command-group"><small>QUICK ACTIONS</small><button data-command="send">↗ <span>Send request</span><kbd>⌘ ↵</kbd></button><button data-command="new">＋ <span>New request</span><kbd>⌘ N</kbd></button><button data-command="save">□ <span>Save request</span><kbd>⌘ S</kbd></button></div><div class="command-footer">Navigate <kbd>↑↓</kbd> <span>Select <kbd>↵</kbd></span></div></div></div>
+<script src="app.js"></script>
+</body></html>
